@@ -1,0 +1,117 @@
+#projects { padding-top: clamp(34px, 3.3vw, 56px); }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+.project:has(h3 button:hover) { border-color: #425b67; }
+.project h3 button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  letter-spacing: inherit;
+}
+.project h3 button::after { content: ''; position: absolute; inset: 0; border-radius: 17px; }
+.project h3 button:focus-visible { outline: none; }
+.project h3 button:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+.project h3 button svg { color: var(--accent); }
+.project h3 button > span { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; }
+.project-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #392b22;
+  color: #ffcd96;
+  font: 550 .76rem/1.45 'DM Sans', sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.detail .project-status { display: block; width: fit-content; margin: 10px 0 0; }
+.card-copy { padding: clamp(17px, 1.75vw, 26px); display: flex; flex-direction: column; flex: 1; }
+.card-copy h3 { font-size: clamp(1.05rem, 1.45vw, 1.3rem); }
+.card-copy p { font-size: .97rem; margin: 10px 0 19px; }
+.card-copy .tags { margin-top: auto; }
+.card-copy .tags li { padding: 3px 9px; font-size: .8rem; }
+.graphic {
+  height: clamp(130px, 11.5vw, 166px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center, rgb(var(--glow) / .14), transparent 75%),
+    radial-gradient(rgb(var(--glow) / .13) .8px, transparent 1px) center / 15px 15px,
+    var(--canvas);
+}
+.graphic > svg { width: 100%; height: 100%; position: absolute; }
+.flight { --canvas: #0b2229; --glow: 71 221 188; color: #79eaca; }
+.radar { opacity: .21; }
+.signal { stroke-opacity: .6; }
+.plane { filter: drop-shadow(0 0 10px #48dcbc80); }
+.keys { --canvas: #141d36; --glow: 122 147 255; }
+.key-row { display: flex; gap: 10px; transform: rotate(-9deg) skewX(6deg); padding-bottom: 9px; }
+.key-row span {
+  height: clamp(44px, 4vw, 57px);
+  min-width: clamp(44px, 4vw, 57px);
+  display: grid;
+  place-items: center;
+  padding-inline: 13px;
+  background: linear-gradient(165deg, #344a80, #1c305d);
+  color: #d0e0ff;
+  font-size: 1.12rem;
+  font-weight: 550;
+  border-radius: 10px;
+  border: 1px solid #769be0;
+  box-shadow: 0 6px #18294b, 0 7px #5670a3, 0 14px 20px #020b24aa;
+}
+.key-row span:nth-child(2) { color: #10204d; background: #9cbcff; }
+.chip { --canvas: #271f21; --glow: 250 168 107; color: #ffc698; }
+.traces { opacity: .55; }
+.silicon { fill: #ee955937; filter: drop-shadow(0 0 9px #fba95a); }
+
+dialog {
+  max-width: min(90%, 555px);
+  border: 1px solid #394b5c;
+  padding: 0;
+  background: #0f1c2b;
+  color: var(--body);
+  border-radius: 18px;
+}
+dialog::backdrop { background: rgb(0 6 14 / 76%); backdrop-filter: blur(5px); }
+.detail { padding: clamp(28px, 4vw, 44px); }
+.detail h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); margin-block: 18px; }
+.detail p + p { margin-top: 13px; }
+.detail .eyebrow { font-size: .86rem; }
+.detail .button { margin-top: 26px; }
+.close { position: absolute; top: 14px; right: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project, .key-row span, .plane, .silicon { transition: transform .28s, border-color .28s, fill .28s; }
+  .project:has(h3 button:hover) { transform: translateY(-4px); }
+  .project:has(h3 button:hover) .key-row span:nth-child(2) { transform: translateY(4px); }
+  .project:has(h3 button:hover) .plane { transform: translate(186px, 72px) rotate(62deg); }
+  .project:has(h3 button:hover) .silicon { fill: #ee95598c; }
+  dialog[open] { animation: enter .22s ease-out; }
+}
+
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .project { display: grid; grid-template-columns: 36% 1fr; }
+  .graphic { height: 100%; border-radius: 16px 0 0 16px; border: none; }
+  .card-copy { padding: 22px; }
+  .card-copy h3 { font-size: 1.22rem; }
+}
+
+@media (max-width: 620px) {
+  .project { display: flex; }
+  .graphic { height: 150px; border-radius: 16px 16px 0 0; }
+}
