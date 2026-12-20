@@ -1,16 +1,45 @@
-# React + Vite
+# Ayaan Ahmad’s portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React 19 portfolio built with TypeScript and Vite. The pages, project details, resume, contact links, and local fonts work without an API, cloud account, or database.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 24 or 26 with npm. Run these commands from the repository root.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the address Vite prints, normally [localhost:5173](http://localhost:5173). Changes to React components and styles appear through Fast Refresh.
 
-## Expanding the ESLint configuration
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check TypeScript, React hooks, and JavaScript with ESLint |
+| `npm test` | Render the app with Vite and Node’s test runner and check navigation, project links, contact information, the PDF, and the proxy route |
+| `npm run build` | Type-check the app and build static files in `dist/` |
+| `npm run preview` | Serve the latest build locally for inspection |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Editing the site
+
+- `frontend/src/portfolio.ts` holds contact links, projects, roles, and skill groups.
+- `frontend/src/App.tsx` contains the introduction, education, experience, skills, and contact sections.
+- `frontend/src/Header.tsx` handles section navigation. `frontend/src/Projects.tsx` contains the project cards and keyboard-accessible dialogs.
+- `frontend/src/index.css` sets the color palette and fonts. `App.css` and `projects.css` cover the responsive layout and motion. Animations respect the visitor’s reduced-motion preference.
+- `frontend/public/Ayaan-Ahmad-Resume.pdf` is the public resume with a country-level location and the phone number omitted. Check personal details before replacing it. Files in `public/` ship unchanged.
+
+The npm manifest, lockfile, TypeScript, ESLint, and Vite configuration stay at the root so existing commands still work. The application lives under `frontend/`. No other application is required.
+
+## Configuration
+
+Vite reads environment files from `frontend/`. To change the optional development proxy, copy `frontend/.env.example` to `frontend/.env.local`, set `API_PROXY_TARGET`, and restart Vite. The default is `http://localhost:5000`. Requests such as `/api/health` keep their path. The site makes no API requests on its own.
+
+The proxy target is only for the local Vite server. Never put secrets in browser code or in `VITE_*` variables. The production output uses relative asset links so it can be served at the domain root or under a directory. Only the files in `dist/` are needed for static hosting.
+
+The existing GitHub Pages workflow in `.github/workflows/deploy.yml` runs on pushes to `main`. Check the intended publishing destination before pushing. This project does not configure Azure or containers.
+
+## Credits
+
+[National Monument, Islamabad, Pakistan by ZILL NIAZI](https://commons.wikimedia.org/wiki/File:National_Monument%2C_Islamabad%2C_Pakistan_by_ZILL_NIAZI.jpg) is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The photo was resized, converted to AVIF at two widths, and displayed with a CSS gradient. The adapted photo is available under the same license. DM Sans and Fraunces are bundled from Fontsource. The project graphics use HTML, CSS, and inline SVG.
+
+Project references include the [ADS-B detector](https://github.com/Ayaan31/ADS-B_Anomaly_Detector), [PowerToys Screencast Mode pull request](https://github.com/microsoft/PowerToys/pull/44249), and [ArduinoOS](https://github.com/Ayaan31/MyArduinoOS).
