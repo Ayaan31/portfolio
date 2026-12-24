@@ -2,9 +2,11 @@ import { useState } from 'react'
 import Header from './Header'
 import Icon from './Icon'
 import Projects from './Projects'
+import Timeline from './Timeline'
 import { profile, roles, skills } from './portfolio'
 import monument from './assets/islamabad.avif'
 import monumentSmall from './assets/islamabad-small.avif'
+import monumentFallback from './assets/islamabad.jpg'
 import './App.css'
 
 function SocialLinks() {
@@ -20,16 +22,26 @@ function About() {
   return (
     <section id="about" className="hero" aria-labelledby="name">
       <div className="monument" aria-hidden="true">
-        <img src={monument} srcSet={monumentSmall + ' 960w, ' + monument + ' 1920w'}
-          sizes="(max-width: 760px) 100vw, (max-width: 1570px) 62vw, 974px" alt="" fetchPriority="high" />
+        <picture>
+          <source type="image/avif" srcSet={monumentSmall + ' 960w, ' + monument + ' 1920w'}
+            sizes="(max-width: 760px) 100vw, (max-width: 1570px) 62vw, 974px" />
+          <img src={monumentFallback} alt="" fetchPriority="high" />
+        </picture>
       </div>
       <div className="container">
         <div className="intro">
           <h1 id="name">{profile.name}</h1>
-          <p className="role">Software Engineer</p>
-          <p className="summary">
-            I build distributed systems and developer tools, and use machine learning to spot unusual flight paths.
-          </p>
+          <div className="bio">
+            <p>
+              I'm a <strong>computer science graduate</strong> passionate about building software and exploring new technologies.
+              My interests include software development, cloud computing, data engineering and artificial intelligence.
+            </p>
+            <p>
+              I'm passionate about building reliable, efficient, and scalable applications while exploring how artificial
+              intelligence and emerging technologies can solve real-world problems. I enjoy working across the technology
+              stack, from designing backend infrastructure to developing intuitive user-facing applications.
+            </p>
+          </div>
           <div className="actions">
             <a className="button primary" href="#projects">View projects <Icon name="down" size={18} /></a>
             <a className="button secondary" href="#contact"><Icon name="mail" size={18} /> Get in touch</a>
@@ -51,21 +63,7 @@ function Experience() {
         <h2 id="experience-title">Experience</h2>
         <a href={profile.resume} download className="text-link">Download Resume</a>
       </div>
-      <ol className="timeline">
-        {roles.map(role => (
-          <li key={role.dates}>
-            <div className="dates">{role.dates}<span>{role.location}</span></div>
-            <div>
-              <h3>{role.company}</h3>
-              <p className="job-title">{role.title}</p>
-              <p>{role.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p className="other-work">I’ve also worked at <strong>Agoro AI</strong> and contributed to <a
-        href="https://github.com/microsoft/PowerToys/pulls?q=is%3Apr+author%3AAyaan31"
-        target="_blank" rel="noreferrer">Microsoft PowerToys <Icon name="upRight" size={15} /></a>.</p>
+      <Timeline roles={roles} />
     </section>
   )
 }

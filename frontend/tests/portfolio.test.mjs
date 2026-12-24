@@ -9,6 +9,8 @@ import { createServer } from 'vite'
 // Exercise the actual TSX with Vite's transforms, without listening on a port.
 const vite = await createServer({
   mode: 'test',
+  // Keep test dependency optimization separate from a running dev server.
+  cacheDir: '../node_modules/.vite-tests',
   appType: 'custom',
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true },
@@ -22,9 +24,24 @@ const html = renderToStaticMarkup(createElement(App))
 test('the intro shows the plain name and country and credits the photograph', () => {
   assert.ok(html.includes('<h1 id="name">' + profile.name + '</h1>'))
   assert.ok(html.includes('United States'))
+  assert.match(html, /computer science student/)
+  assert.match(html, /data engineering and artificial intelligence/)
+  assert.match(html, /developing intuitive user-facing applications/)
+  assert.doesNotMatch(html, />Software Engineer</)
   assert.doesNotMatch(html, /Hanover, NH|résumé|mark\.svg|lakeside/i)
   assert.ok(html.includes('Zill Niazi'))
   assert.ok(html.includes('https://creativecommons.org/licenses/by-sa/4.0/'))
+})
+
+test('PowerToys has a dated contributor entry under projects and a Screencast Mode project card', () => {
+  const projectsSection = html.match(/<section\b[^>]* id="projects"[\s\S]*?<\/section>/)?.[0]
+  const experience = html.match(/<section\b[^>]* id="experience"[\s\S]*?<\/section>/)?.[0]
+  assert.ok(projectsSection && experience)
+  assert.match(projectsSection, /<h3>Microsoft PowerToys<\/h3>/)
+  assert.match(projectsSection, /Open-Source Software Engineering Contributor/)
+  assert.match(projectsSection, /Sep – Dec 2025/)
+  assert.match(projectsSection, /<button[^>]*><span>Screencast Mode/)
+  assert.doesNotMatch(experience, /Agoro AI|Microsoft PowerToys/)
 })
 
 test('ArduinoOS is marked as a work in progress on its card and in the dialog', () => {
@@ -76,4 +93,22 @@ test('the development proxy keeps the API prefix and excludes frontend paths', (
   assert.doesNotMatch('/apiary', route)
   assert.doesNotMatch('/src/main.tsx', route)
   assert.equal(options.rewrite, undefined)
+})
+
+test('Vite transforms the browser entry, global CSS and all four local font faces', async () => {
+  const client = vite.environments.client
+  await client.transformRequest('/src/main.tsx')
+  const entry = await client.moduleGraph.getModuleByUrl('/src/main.tsx')
+  const styles = [...entry.importedModules].filter(module => module.url.endsWith('.css'))
+  const css = await Promise.all(styles.map(async style => {
+    const result = await client.transformRequest(style.url)
+    assert.ok(result, 'Unresolved stylesheet ' + style.url)
+    return result.code
+  }))
+
+  const output = css.join('\n')
+  assert.match(output, /--accent:/)
+  for (const font of ['dm-sans-latin-400', 'dm-sans-latin-500', 'dm-sans-latin-600', 'fraunces-latin-500']) {
+    assert.ok(output.includes(font + '-normal.woff2'), 'Missing local font ' + font)
+  }
 })

@@ -85,7 +85,7 @@ nav a[aria-current], nav a:hover, .socials a:hover, footer a:hover { color: var(
   display: grid;
   align-items: center;
   min-height: clamp(540px, 41vw, 660px);
-  padding-block: clamp(60px, 5.6vw, 92px) clamp(60px, 5.7vw, 95px);
+  padding-block: clamp(44px, 4vw, 68px);
 }
 .monument {
   position: absolute;
@@ -103,7 +103,7 @@ nav a[aria-current], nav a:hover, .socials a:hover, footer a:hover { color: var(
   inset: -1px;
   background:
     linear-gradient(to bottom, var(--bg) 1%, transparent 28%, transparent 57%, var(--bg) 99%),
-    linear-gradient(90deg, var(--bg) 1%, rgb(8 15 23 / 76%) 15%, transparent 49%, transparent 85%, var(--bg) 100%),
+    linear-gradient(90deg, var(--bg) 1%, rgb(8 15 23 / 86%) 22%, transparent 50%, transparent 85%, var(--bg) 100%),
     rgb(9 23 46 / 22%);
 }
 .intro { width: min(100%, 690px); }
@@ -127,21 +127,15 @@ h1 {
   margin: 8px 0;
   letter-spacing: -.052em;
 }
-.role {
-  color: var(--accent);
-  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
-  line-height: 1.35;
-  letter-spacing: -.035em;
-  font-weight: 510;
-}
-.summary {
-  margin-top: 18px;
+.bio {
+  margin-top: 22px;
   color: #c4ced9;
-  font-size: clamp(1.0625rem, 1.34vw, 1.2rem);
-  max-width: 27em;
-  line-height: 1.65;
-  text-wrap: pretty;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  max-width: min(40vw, 34rem);
+  line-height: 1.6;
 }
+.bio strong { color: var(--accent); }
+.bio p + p { margin-top: .85em; }
 .actions, .socials, .location { display: flex; align-items: center; }
 .actions { gap: 16px; margin-top: 31px; }
 .socials { gap: 21px; }
@@ -153,13 +147,13 @@ h1 {
 .section { padding-block: clamp(54px, 5vw, 80px); }
 .section + .section, footer { border-top: 1px solid var(--line); }
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; gap: 16px; }
-.text-link, .other-work a {
+.text-link {
   color: var(--accent);
   font-weight: 540;
   font-size: .97rem;
   gap: 8px;
 }
-.text-link:hover, .other-work a:hover, .email a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.text-link:hover, .email a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .timeline {
   --dates: clamp(225px, 26vw, 355px);
   --gap: clamp(30px, 3.4vw, 52px);
@@ -185,8 +179,6 @@ h1 {
 .dates { color: var(--text); font-weight: 560; }
 .dates span { display: block; font-size: .94rem; color: var(--muted); font-weight: 400; }
 .job-title { color: var(--accent); margin: 4px 0 10px; font-weight: 500; }
-.other-work { margin-top: 26px; }
-.other-work svg { display: inline-block; vertical-align: middle; }
 .split { display: grid; grid-template-columns: 38% 62%; }
 .school, .degree, .email { display: flex; align-items: center; gap: 12px; }
 .school svg { color: var(--accent); }
@@ -227,7 +219,7 @@ footer .socials svg { width: 19px; }
 @media (max-width: 1060px) {
   .container { width: 89%; }
   .intro { max-width: 60%; }
-  .summary { max-width: 23em; }
+  .bio { max-width: 44vw; }
   .split { grid-template-columns: 35% 65%; }
 }
 
@@ -271,8 +263,7 @@ footer .socials svg { width: 19px; }
       rgb(9 23 46 / 20%);
   }
   h1 { font-size: clamp(2.3rem, 11.25vw, 4rem); margin: 6px 0 10px; }
-  .role { font-size: 1.5rem; }
-  .summary { margin-top: 14px; font-size: 1.03rem; max-width: 28em; }
+  .bio { margin-top: 16px; max-width: none; }
   .actions { gap: 12px; margin-top: 24px; }
   .actions .button { padding: 0 16px; min-height: 47px; font-size: .9rem; gap: 8px; }
   .intro .socials { margin-top: 18px; }

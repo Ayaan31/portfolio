@@ -15,8 +15,11 @@ function ProjectGraphic({ id }: { id: Project['id'] }) {
           <path d="M-10 130C67 129 100 117 153 89M211 60Q302 15 378 18" strokeWidth="1.6" strokeDasharray="5 6" />
           <g className="signal"><circle cx="86" cy="118" r="9" /><circle cx="86" cy="118" r="3" fill="currentColor" /></g>
           <g className="signal"><circle cx="285" cy="31" r="9" /><circle cx="285" cy="31" r="3" fill="currentColor" /></g>
-          <path className="plane" fill="currentColor" strokeLinejoin="round" strokeWidth="2"
-            transform="translate(180 75) rotate(62)" d="M-3-16Q0-34 3-16L4-6 24 7v5L4 5 3 18 10 23v3L0 24-10 26v-3l7-5-1-13-20 7V7L-4-6Z" />
+          {/* Keep the fixed SVG position and rotation separate from the hover translation. */}
+          <g className="plane-motion">
+            <path className="plane" fill="currentColor" strokeLinejoin="round" strokeWidth="2"
+              transform="translate(180 75) rotate(62)" d="M-3-16Q0-34 3-16L4-6 24 7v5L4 5 3 18 10 23v3L0 24-10 26v-3l7-5-1-13-20 7V7L-4-6Z" />
+          </g>
         </svg>
       )}
       {id === 'keys' && (

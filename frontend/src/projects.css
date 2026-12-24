@@ -1,4 +1,6 @@
 #projects { padding-top: clamp(34px, 3.3vw, 56px); }
+.contribution { margin-top: clamp(36px, 4vw, 58px); }
+.contribution .text-link { margin-top: 12px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
 .project {
   position: relative;
@@ -52,7 +54,7 @@
     radial-gradient(rgb(var(--glow) / .13) .8px, transparent 1px) center / 15px 15px,
     var(--canvas);
 }
-.graphic > svg { width: 100%; height: 100%; position: absolute; }
+.graphic > svg { width: 100%; height: 100%; position: absolute; inset: 0; }
 .flight { --canvas: #0b2229; --glow: 71 221 188; color: #79eaca; }
 .radar { opacity: .21; }
 .signal { stroke-opacity: .6; }
@@ -95,10 +97,13 @@ dialog::backdrop { background: rgb(0 6 14 / 76%); backdrop-filter: blur(5px); }
 .close { position: absolute; top: 14px; right: 14px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project, .key-row span, .plane, .silicon { transition: transform .28s, border-color .28s, fill .28s; }
+  .project { transition: transform .28s, border-color .28s; }
+  .key-row span, .plane-motion { transition: transform .28s; }
+  .plane-motion { transform: translate(0, 0); }
+  .silicon { transition: fill .28s; }
   .project:has(h3 button:hover) { transform: translateY(-4px); }
   .project:has(h3 button:hover) .key-row span:nth-child(2) { transform: translateY(4px); }
-  .project:has(h3 button:hover) .plane { transform: translate(186px, 72px) rotate(62deg); }
+  .project:has(h3 button:hover) .plane-motion { transform: translate(6px, -3px); }
   .project:has(h3 button:hover) .silicon { fill: #ee95598c; }
   dialog[open] { animation: enter .22s ease-out; }
 }

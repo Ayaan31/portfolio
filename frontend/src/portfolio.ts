@@ -25,9 +25,9 @@ export const projects = [
   },
   {
     id: 'keys',
-    title: 'Microsoft PowerToys',
+    title: 'Screencast Mode',
     category: 'Open source',
-    summary: 'A live keystroke overlay to help viewers follow along during demos and screen recordings.',
+    summary: 'A PowerToys overlay that shows keystrokes during live demos and screen recordings.',
     tools: ['C#', 'C++', 'WinUI 3'],
     details: [
       'Keyboard shortcuts are often invisible in a screen recording. I built Screencast Mode for PowerToys to show those inputs directly on the desktop.',
@@ -54,25 +54,44 @@ export const projects = [
 
 export type Project = typeof projects[number]
 
-export const roles = [
+export interface Role {
+  company: string
+  title: string
+  dates: string
+  location?: string
+  description: string
+  contributions?: string
+}
+
+export const openSourceRoles: Role[] = [
+  {
+    company: 'Microsoft PowerToys',
+    title: 'Open-Source Software Engineering Contributor',
+    dates: 'Sep - Dec 2025',
+    description: 'I built Screencast Mode in C# and C++ to help viewers follow keyboard shortcuts during presentations. I used Win32 to capture keyboard events and WinUI 3 to display them in real time.',
+    contributions: 'https://github.com/microsoft/PowerToys/pulls?q=is%3Apr+author%3AAyaan31',
+  },
+]
+
+export const roles: Role[] = [
   {
     company: 'Hypertherm Associates',
     title: 'Software Engineering Intern',
-    dates: 'May – Aug 2026',
+    dates: 'May - Aug 2026',
     location: 'West Lebanon, NH',
     description: 'I built and deployed a C# and WPF desktop app to help diagnose CNC machine faults and troubleshoot motion control. I also refactored C/C++ control logic and brought automated test coverage above 85%.',
   },
   {
     company: 'Aireon LLC',
     title: 'Software Engineering Intern · Backend Architecture',
-    dates: 'May – Aug 2025',
+    dates: 'May - Aug 2025',
     location: 'McLean, VA',
     description: 'I built a distributed service with .NET and Microsoft Orleans to remove duplicate messages. It cut processing latency by over 95%, to under a millisecond. I also automated memory leak testing for C++ algorithms in Docker.',
   },
   {
     company: 'Aireon LLC',
     title: 'Requirements Engineer Intern',
-    dates: 'May – Aug 2024',
+    dates: 'May - Aug 2024',
     location: 'McLean, VA',
     description: 'I developed features for an internal satellite monitoring platform using Next.js and Tailwind CSS, and wrote aircraft tracking API documentation for customers including Boeing and ForeFlight.',
   },
