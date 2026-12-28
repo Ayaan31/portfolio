@@ -1,6 +1,6 @@
 # Ayaan Ahmad’s portfolio
 
-A single-page React 19 portfolio built with TypeScript and Vite. The pages, project details, resume, contact links, and local fonts work without an API, cloud account, or database.
+A single-page portfolio built with TypeScript and Vite (React). Currently frontend only, but I would like to create a backend for it (for learning purposes). Just need to figure out what it'll do.
 
 ## Info
 
